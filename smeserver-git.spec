@@ -1,6 +1,6 @@
 %define name smeserver-git
 %define version 1.2.0
-%define release 13
+%define release 14
 Summary: Centralised Git repositories with setup and configuration through SME Server admin panels.
 Name: %{name}
 Version: %{version}
@@ -13,9 +13,9 @@ Source: smeserver-git-%{version}.tar.xz
 Packager: Marco Hess <marco.hess@through-ip.com>
 BuildArchitectures: noarch
 BuildRoot: /var/tmp/%{name}-%{version}
-BuildRequires: e-smith-devtools
-Requires: e-smith-release >= 10.0
-Requires: e-smith-apache >= 2.6.0-19
+BuildRequires: smeserver-devtools
+Requires: smeserver-release >= 10.0
+Requires: smeserver-apache >= 2.6.0-19
 Requires: git
 AutoReqProv: no
 
@@ -29,6 +29,9 @@ host.com/git. Repositories are then available as https://host.com/git/gitrepo.gi
 Originally brought by Marco Hess http://www.through-ip.com
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 1.2.0-14.sme
+- Fix e-smith references in smeserver-git [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 1.2.0-13.sme
 - Roll up patches and move to git repo [SME: 12338]
 
